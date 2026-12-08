@@ -1,0 +1,1149 @@
+/* ============================================
+   SEPTÉRA — DESIGN SYSTEM
+============================================ */
+
+:root {
+    --background: #070813;
+    --surface: rgba(13, 15, 34, 0.96);
+
+    --purple: #B78AFF;
+    --cyan: #54DCEB;
+    --gold: #E8BD78;
+
+    --white: #F1EDFF;
+    --muted: #9995B5;
+
+    --character-color: var(--purple);
+    --character-glow: rgba(183, 138, 255, 0.3);
+}
+
+
+/* ============================================
+   RESET
+============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--background);
+    color: var(--white);
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    overflow: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ============================================
+   LANDING PAGE
+============================================ */
+
+.landing {
+    position: fixed;
+    inset: 0;
+
+    z-index: 5;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 48%,
+            rgba(84, 49, 145, 0.19),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 15% 80%,
+            rgba(22, 217, 232, 0.07),
+            transparent 40%
+        ),
+        #070813;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease,
+        transform 1s ease;
+}
+
+.landing.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: scale(1.06);
+}
+
+
+/* ============================================
+   LANDING STARS
+============================================ */
+
+.landing-stars {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, white 90%, transparent),
+        radial-gradient(1px 1px at 80% 15%, #B78AFF 90%, transparent),
+        radial-gradient(1px 1px at 45% 70%, white 90%, transparent),
+        radial-gradient(2px 2px at 70% 85%, #54DCEB 90%, transparent),
+        radial-gradient(1px 1px at 25% 90%, white 90%, transparent),
+        radial-gradient(1px 1px at 90% 50%, white 90%, transparent);
+
+    background-size:
+        260px 260px,
+        340px 340px,
+        210px 210px,
+        300px 300px,
+        280px 280px,
+        240px 240px;
+
+    animation: starDrift 45s linear infinite;
+}
+
+@keyframes starDrift {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100px);
+    }
+}
+
+
+/* ============================================
+   NAVIGATION
+============================================ */
+
+.nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    padding: 30px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 2;
+}
+
+.nav-logo {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    letter-spacing: 6px;
+
+    color: var(--white);
+}
+
+.nav-caption {
+    color: var(--muted);
+
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+
+/* ============================================
+   INTRO
+============================================ */
+
+.intro {
+    position: relative;
+    z-index: 1;
+
+    width: min(650px, 90%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.intro-orbit {
+    position: absolute;
+    z-index: -1;
+
+    width: 390px;
+    height: 390px;
+
+    border: 1px solid rgba(183, 138, 255, 0.09);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 80px rgba(183, 138, 255, 0.06),
+        inset 0 0 80px rgba(183, 138, 255, 0.04);
+
+    animation: orbitPulse 7s ease-in-out infinite;
+}
+
+.intro-orbit::before,
+.intro-orbit::after {
+    content: "";
+
+    position: absolute;
+    inset: 30px;
+
+    border: 1px solid rgba(84, 220, 235, 0.09);
+    border-radius: 50%;
+}
+
+.intro-orbit::after {
+    inset: 65px;
+
+    border-color: rgba(232, 189, 120, 0.08);
+}
+
+@keyframes orbitPulse {
+    50% {
+        transform: scale(1.08);
+        opacity: 0.6;
+    }
+}
+
+.eyebrow {
+    color: var(--cyan);
+
+    font-size: 10px;
+    letter-spacing: 6px;
+
+    margin-bottom: 25px;
+}
+
+.intro h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+
+    font-size: clamp(55px, 10vw, 100px);
+    letter-spacing: 17px;
+
+    color: #F0E5FF;
+
+    text-shadow:
+        0 0 15px rgba(183, 138, 255, 0.55),
+        0 0 50px rgba(183, 138, 255, 0.22);
+
+    animation: titleReveal 1.8s ease both;
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        letter-spacing: 30px;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 17px;
+    }
+}
+
+.tagline {
+    margin-top: 18px;
+
+    color: var(--gold);
+
+    font-family: Georgia, serif;
+    font-style: italic;
+
+    font-size: 18px;
+    letter-spacing: 4px;
+}
+
+.intro-description {
+    max-width: 450px;
+    margin-top: 27px;
+
+    color: #A8A4C2;
+
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: 0.5px;
+}
+
+
+/* ============================================
+   ENTER BUTTON
+============================================ */
+
+.enter-btn {
+    margin-top: 40px;
+    padding: 16px 27px;
+
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    border: 1px solid rgba(183, 138, 255, 0.65);
+    border-radius: 3px;
+
+    background: rgba(183, 138, 255, 0.055);
+
+    color: var(--white);
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    cursor: pointer;
+
+    transition: 0.4s ease;
+}
+
+.enter-btn:hover {
+    background: rgba(183, 138, 255, 0.17);
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 25px rgba(183, 138, 255, 0.25),
+        0 0 45px rgba(84, 220, 235, 0.08);
+
+    transform: translateY(-4px);
+}
+
+.enter-btn:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 5px;
+}
+
+.enter-arrow {
+    font-size: 17px;
+    color: var(--cyan);
+}
+
+
+/* ============================================
+   INTRO FOOTER
+============================================ */
+
+.intro-footer {
+    margin-top: 65px;
+
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    color: #77728E;
+
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.footer-line {
+    width: 40px;
+    height: 1px;
+
+    background: var(--purple);
+}
+
+.landing-bottom {
+    position: absolute;
+    bottom: 25px;
+
+    width: 88%;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #625E78;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* ============================================
+   UNIVERSE
+============================================ */
+
+.universe {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #17112E 0%,
+            #0B0B1B 42%,
+            #050610 100%
+        );
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.universe.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.universe-canvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+.universe-canvas canvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    touch-action: manipulation;
+}
+
+
+/* ============================================
+   UNIVERSE HEADING
+============================================ */
+
+.universe-heading {
+    position: absolute;
+    z-index: 2;
+
+    top: 6%;
+
+    width: 100%;
+
+    text-align: center;
+
+    pointer-events: none;
+}
+
+.universe-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.universe-heading h2 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 400;
+
+    letter-spacing: 7px;
+
+    color: #E8DFFF;
+}
+
+.universe-heading p {
+    margin-top: 12px;
+
+    color: #9691B0;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.universe-hint {
+    position: absolute;
+
+    bottom: 11%;
+
+    width: 100%;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    color: #9288B5;
+
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.universe-footer {
+    position: absolute;
+
+    bottom: 25px;
+    left: 5%;
+    right: 5%;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #77728E;
+
+    font-size: 8px;
+    letter-spacing: 3px;
+
+    pointer-events: none;
+}
+
+
+/* ============================================
+   CHARACTER CHAT OVERLAY
+============================================ */
+
+.character-world {
+    position: fixed;
+    inset: 0;
+
+    z-index: 30;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(3, 4, 13, 0.78);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: 0.45s ease;
+}
+
+.character-world.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* ============================================
+   CHAT PANEL
+============================================ */
+
+.chat-panel {
+    width: min(800px, 96%);
+    height: min(690px, 88vh);
+
+    padding: 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 0%,
+            rgba(183, 138, 255, 0.09),
+            transparent 50%
+        ),
+        var(--surface);
+
+    border: 1px solid rgba(183, 138, 255, 0.3);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 80px rgba(91, 51, 170, 0.16),
+        inset 0 0 50px rgba(183, 138, 255, 0.025);
+
+    animation: panelReveal 0.55s ease;
+}
+
+@keyframes panelReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ============================================
+   CHAT HEADER
+============================================ */
+
+.chat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding-bottom: 22px;
+
+    border-bottom: 1px solid rgba(183, 138, 255, 0.16);
+}
+
+.character-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.world-symbol {
+    flex-shrink: 0;
+
+    width: 65px;
+    height: 65px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--character-color, var(--purple));
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 25px var(--character-glow),
+        inset 0 0 25px var(--character-glow);
+}
+
+.world-symbol span {
+    width: 24px;
+    height: 24px;
+
+    border: 2px solid var(--character-color);
+
+    transform: rotate(45deg);
+
+    box-shadow: 0 0 15px var(--character-color);
+}
+
+.character-label {
+    color: var(--gold);
+
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+#worldName {
+    margin: 5px 0;
+
+    color: var(--character-color);
+
+    font-family: Georgia, serif;
+
+    font-size: 27px;
+    font-weight: 400;
+
+    letter-spacing: 5px;
+}
+
+#worldDescription {
+    max-width: 390px;
+
+    color: #AAA5C2;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ============================================
+   CONNECTION STATUS
+============================================ */
+
+.world-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #A49ABD;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    background: #65DDB5;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px #65DDB5;
+}
+
+
+/* ============================================
+   CONVERSATION
+============================================ */
+
+.conversation {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+
+    padding: 25px 5px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(183, 138, 255, 0.3)
+        transparent;
+}
+
+.conversation::-webkit-scrollbar {
+    width: 5px;
+}
+
+.conversation::-webkit-scrollbar-thumb {
+    background: rgba(183, 138, 255, 0.3);
+    border-radius: 10px;
+}
+
+
+/* ============================================
+   WELCOME MESSAGE
+============================================ */
+
+.welcome-card {
+    align-self: flex-start;
+
+    max-width: 75%;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 16px;
+
+    background: rgba(183, 138, 255, 0.08);
+
+    border: 1px solid rgba(183, 138, 255, 0.17);
+
+    border-radius: 13px;
+
+    color: #DDD4F3;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.welcome-symbol {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+
+/* ============================================
+   CHAT MESSAGES
+============================================ */
+
+.ai-message,
+.user-message {
+    max-width: 78%;
+
+    padding: 13px 17px;
+
+    border-radius: 13px;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+    white-space: pre-wrap;
+}
+
+.ai-message {
+    align-self: flex-start;
+
+    color: #E5DCF8;
+
+    background: rgba(183, 138, 255, 0.1);
+
+    border: 1px solid rgba(183, 138, 255, 0.17);
+}
+
+.user-message {
+    align-self: flex-end;
+
+    color: white;
+
+    background: rgba(84, 220, 235, 0.1);
+
+    border: 1px solid rgba(84, 220, 235, 0.22);
+}
+
+.typing-message {
+    opacity: 0.65;
+
+    animation: typingPulse 1s infinite alternate;
+}
+
+@keyframes typingPulse {
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ============================================
+   CHAT INPUT
+============================================ */
+
+.chat-bottom {
+    padding-top: 12px;
+}
+
+.chat-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    border: 1px solid rgba(183, 138, 255, 0.32);
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    transition: 0.3s;
+}
+
+.chat-form:focus-within {
+    border-color: var(--character-color);
+
+    box-shadow:
+        0 0 20px var(--character-glow);
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 8px;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    color: white;
+
+    font-size: 13px;
+}
+
+.chat-form input::placeholder {
+    color: #77728E;
+}
+
+.chat-form button {
+    padding: 12px 17px;
+
+    background: rgba(183, 138, 255, 0.15);
+
+    border: 1px solid rgba(183, 138, 255, 0.35);
+
+    border-radius: 8px;
+
+    color: #E8DFFF;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.chat-form button:hover {
+    background: rgba(183, 138, 255, 0.3);
+}
+
+.chat-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.chat-note {
+    margin-top: 10px;
+
+    color: #69647F;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+
+    text-align: center;
+}
+
+
+/* ============================================
+   BACK BUTTON
+============================================ */
+
+.back-btn {
+    align-self: flex-start;
+
+    margin-top: 19px;
+    padding: 9px 0;
+
+    background: transparent;
+
+    border: none;
+
+    color: #B3A8CE;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    color: var(--cyan);
+    transform: translateX(-4px);
+}
+
+.back-btn:focus-visible,
+.chat-form button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+
+/* ============================================
+   RESPONSIVE — TABLET
+============================================ */
+
+@media (max-width: 768px) {
+
+    .nav {
+        padding: 22px 5%;
+    }
+
+    .nav-caption {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .intro h1 {
+        letter-spacing: 9px;
+    }
+
+    .tagline {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .intro-description {
+        font-size: 12px;
+    }
+
+    .intro-orbit {
+        width: 300px;
+        height: 300px;
+    }
+
+    .intro-footer {
+        margin-top: 45px;
+
+        font-size: 7px;
+        gap: 10px;
+    }
+
+    .universe-heading {
+        top: 9%;
+    }
+
+    .universe-heading h2 {
+        letter-spacing: 3px;
+    }
+
+    .chat-panel {
+        padding: 20px;
+    }
+
+    .chat-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .world-status {
+        margin-left: 4px;
+    }
+}
+
+
+/* ============================================
+   RESPONSIVE — MOBILE
+============================================ */
+
+@media (max-width: 480px) {
+
+    .intro h1 {
+        font-size: 48px;
+        letter-spacing: 7px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 4px;
+    }
+
+    .landing-bottom {
+        font-size: 6px;
+    }
+
+    .universe-heading h2 {
+        font-size: 19px;
+    }
+
+    .universe-heading p {
+        font-size: 9px;
+    }
+
+    .universe-hint {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .character-world {
+        padding: 10px;
+    }
+
+    .chat-panel {
+        width: 100%;
+        height: 92vh;
+
+        padding: 16px;
+    }
+
+    .world-symbol {
+        width: 49px;
+        height: 49px;
+    }
+
+    #worldName {
+        font-size: 21px;
+    }
+
+    #worldDescription {
+        font-size: 10px;
+    }
+
+    .ai-message,
+    .user-message,
+    .welcome-card {
+        max-width: 92%;
+        font-size: 12px;
+    }
+
+    .chat-form button {
+        padding: 11px;
+    }
+
+    .world-status {
+        font-size: 7px;
+    }
+}
+
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* ============================================
+   SEPTÉRA — COPYRIGHT
+============================================ */
+
+.copyright {
+    position: fixed;
+    bottom: 12px;
+    left: 0;
+
+    width: 100%;
+    padding: 0 12px;
+
+    text-align: center;
+
+    color: rgba(255, 255, 255, 0.42);
+
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    z-index: 15;
+
+    pointer-events: none;
+
+    transition: opacity 0.4s ease;
+}
+
+/* Hide copyright while the chat is open */
+.character-world.active ~ .copyright {
+    opacity: 0;
+}
+
+@media (max-width: 480px) {
+
+    .copyright {
+        bottom: 9px;
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+
+}

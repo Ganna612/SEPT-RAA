@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#070813">
+    <meta name="description" content="SEPTÉRA — Seven Minds. One Universe.">
+
+    <meta name="author" content="Ganna El-Tahery">
+
+    <title>SEPTÉRA — Seven Minds. One Universe.</title>
+
+    <link rel="stylesheet" href="./stylee.css">
+</head>
+
+<body>
+
+    <!--
+        Copyright © 2026 SEPTÉRA by Ganna El-Tahery.
+        All Rights Reserved.
+    -->
+    <!-- LANDING PAGE -->
+     
+    <main class="landing" id="landing">
+
+        <div class="landing-stars"></div>
+
+        <nav class="nav">
+            <div class="nav-logo">SEPTÉRA</div>
+            <div class="nav-caption">A UNIVERSE OF SEVEN MINDS</div>
+        </nav>
+
+        <section class="intro">
+
+            <div class="intro-orbit"></div>
+
+            <p class="eyebrow">AN INTELLIGENCE EXPERIENCE</p>
+
+            <h1>SEPTÉRA</h1>
+
+            <p class="tagline">Seven Minds. One Universe.</p>
+
+            <p class="intro-description">
+                Beyond a single perspective lies an entire universe
+                of thought. Enter, explore, and discover seven
+                distinct ways of seeing the world.
+            </p>
+
+            <button class="enter-btn" id="enterBtn" type="button">
+                <span>ENTER THE UNIVERSE</span>
+                <span class="enter-arrow">↗</span>
+            </button>
+
+            <div class="intro-footer">
+                <span class="footer-line"></span>
+                <span>SEVEN DISTINCT PERSPECTIVES</span>
+                <span class="footer-line"></span>
+            </div>
+
+        </section>
+
+        <div class="landing-bottom">
+            <span>SEPTÉRA PROJECT</span>
+            <span>EST. 2026</span>
+        </div>
+
+    </main>
+
+
+    <!-- THREE.JS UNIVERSE -->
+    <section class="universe" id="universe">
+
+        <div class="universe-canvas" id="universeCanvas"></div>
+
+        <header class="universe-heading">
+
+            <p class="eyebrow">THE SEVENFOLD NEXUS</p>
+
+            <h2>CHOOSE YOUR PERSPECTIVE</h2>
+
+            <!-- <p>Seven minds. Seven ways to explore an idea.</p> -->
+
+        </header>
+
+        <p class="universe-hint">
+            SELECT A LIGHT TO BEGIN
+        </p>
+
+        <footer class="universe-footer">
+            <span>SEPTÉRA / NEXUS</span>
+            <span>INTERACTIVE INTELLIGENCE</span>
+        </footer>
+
+    </section>
+
+
+    <!-- CHARACTER CHAT -->
+    <section
+        class="character-world"
+        id="characterWorld"
+        aria-label="Character conversation"
+        aria-hidden="true"
+    >
+
+        <div class="chat-panel">
+
+            <header class="chat-top">
+
+                <div class="character-heading">
+
+                    <div class="world-symbol" id="worldSymbol">
+                        <span></span>
+                    </div>
+
+                    <div>
+
+                        <p class="character-label">
+                            YOUR SELECTED MIND
+                        </p>
+
+                        <h2 id="worldName">VÉLORA</h2>
+
+                        <p id="worldDescription">
+                            The Curious Explorer
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="world-status">
+
+                    <span class="status-dot"></span>
+
+                    <span id="connectionStatus">
+                        READY TO CONNECT
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- MESSAGES -->
+            <div
+                class="conversation"
+                id="chatMessages"
+                aria-live="polite"
+                aria-relevant="additions"
+            >
+
+                <div class="welcome-card">
+
+                    <span class="welcome-symbol">✧</span>
+
+                    <span>
+                        Every conversation opens a new door.
+                        What would you like to explore?
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- INPUT -->
+            <div class="chat-bottom">
+
+                <form class="chat-form" id="chatForm">
+
+                    <input
+                        id="chatInput"
+                        type="text"
+                        maxlength="2000"
+                        autocomplete="off"
+                        placeholder="Share a thought or ask a question..."
+                        aria-label="Your message"
+                        required
+                    >
+
+                    <button id="sendBtn" type="submit">
+                        SEND ↗
+                    </button>
+                       <!-- npm.cmd start -->
+                </form>
+
+                <p class="chat-note">
+                    YOUR CONVERSATION STAYS WITH THIS SESSION
+                </p>
+
+            </div>
+
+
+            <button
+                class="back-btn"
+                id="backBtn"
+                type="button"
+            >
+                ← BACK TO THE NEXUS
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- COPYRIGHT -->
+    <footer class="copyright">
+        © 2026 SEPTÉRA by Ganna El-Tahery. All Rights Reserved.
+    </footer>
+
+
+    <!-- MAIN JAVASCRIPT -->
+    <script type="module" src="./script.js"></script>
+
+</body>
+</html>
